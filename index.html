@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bubble Vision</title>
+    <style>
+        body {
+            background-color: #000;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            overflow: hidden;
+        }
+
+        .stage {
+            perspective: 1000px;
+        }
+
+        .bubble-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transform: rotateX(10deg);
+        }
+
+        .bubble-text {
+            color: #fff;
+            font-size: 7rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            
+            /* The "Bubble" 3D Effect */
+            text-shadow: 
+                /* Highlight on top */
+                0 -2px 0 #fff,
+                /* Inner soft glow */
+                0 0 10px rgba(255,255,255,0.8),
+                /* Depth layers */
+                0 5px 0 #d1d1d1,
+                0 10px 0 #b1b1b1,
+                0 15px 0 #919191,
+                0 20px 0 #717171,
+                /* Soft shadows beneath */
+                0 25px 30px rgba(0,0,0,0.5),
+                0 35px 50px rgba(0,0,0,0.3);
+
+            /* Animation to make it feel "alive" */
+            animation: wobble 4s infinite ease-in-out;
+        }
+
+        .bubble-text:hover {
+            transform: scale(1.1) translateY(-10px);
+            text-shadow: 
+                0 -2px 0 #fff,
+                0 0 20px rgba(255,255,255,1),
+                0 5px 0 #e1e1e1,
+                0 12px 0 #c1c1c1,
+                0 20px 0 #a1a1a1,
+                0 28px 40px rgba(255,255,255,0.2);
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.02, 0.98) rotate(1deg); }
+            50% { transform: scale(0.98, 1.02) rotate(-1deg); }
+            75% { transform: scale(1.01, 0.99) rotate(0.5deg); }
+        }
+
+        /* Subtle Background Ambiance */
+        .ambient-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+    
+    <div class="stage">
+        <div class="bubble-container">
+            <div class="bubble-text">Think</div>
+            <div class="bubble-text">Run</div>
+            <div class="bubble-text">Place</div>
+        </div>
+    </div>
+
+</body>
+</html>
